@@ -4,6 +4,8 @@
 
 An implementation of the [Raft consensus algorithm](https://raft.github.io/raft.pdf) in TypeScript, tested by a **deterministic fault-injection simulator** in the style of FoundationDB's and TigerBeetle's simulation testing.
 
+**[Try the live demo](https://tiyaagarwal.github.io/raftsim/)**: a five-node cluster in your browser. Crash nodes, partition the leader, and switch on unsafe reads to see a stale answer.
+
 Every run is driven by one seed. The simulator controls the clock, the network and the timers, so a failure found on seed `2425` replays exactly, event for event, with `--seed 2425 --trace`.
 
 ```
@@ -196,8 +198,9 @@ Requires Node.js 22.18 or newer.
 
 ```bash
 npm install          # dev dependencies only: typescript, @types/node
-npm test             # 134 unit, integration, property and chaos tests
+npm test             # 139 unit, integration, property and chaos tests
 npm run typecheck
+npm run demo:build                           # build the browser demo into dist/
 npm run fuzz -- --seeds 5000 --from 1          # broad search
 npm run fuzz -- --seed 2425 --unsafe --trace     # replay one run with an event trace
 npm run fuzz -- --snapshot-threshold 5           # compact aggressively

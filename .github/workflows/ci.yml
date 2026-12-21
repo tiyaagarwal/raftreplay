@@ -31,6 +31,8 @@ jobs:
         run: npm run fuzz -- --seeds 2000 --membership
       - name: Fuzz 2000 seeds with membership changes, compaction, PreVote, CheckQuorum and transfers
         run: npm run fuzz -- --seeds 2000 --membership --pre-vote --check-quorum --transfers --snapshot-threshold 8
+      - name: Build the browser demo
+        run: npm run demo:build
       - name: Run the examples
         run: |
           node examples/membership.ts

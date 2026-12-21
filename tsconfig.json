@@ -16,5 +16,5 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["src", "test", "bin", "examples"]
+  "include": ["src", "test", "bin", "examples", "demo/controller.ts"]
 }

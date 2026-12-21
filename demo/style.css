@@ -1,0 +1,17 @@
+:root { color-scheme: light dark; --line: #8886; }
+body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 0 16px 48px; }
+main { max-width: 720px; margin: 0 auto; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 8px 0; }
+button { font: inherit; padding: 4px 12px; cursor: pointer; }
+#seed { width: 6em; font: inherit; }
+#ring { width: 100%; height: auto; }
+.node { cursor: pointer; }
+.node circle { fill: #8882; stroke: var(--line); stroke-width: 3; }
+.node.leader circle { fill: #2e9e5b55; stroke: #2e9e5b; }
+.node.candidate circle { fill: #d9a40055; stroke: #d9a400; }
+.node.down circle { fill: none; stroke-dasharray: 6 6; }
+.node.minority circle { stroke: #d64545; stroke-width: 6; }
+.node text { fill: currentColor; font-size: 13px; text-anchor: middle; }
+#status { font-weight: 600; min-height: 1.5em; }
+#status.failure { color: #d64545; }
+pre { overflow: auto; max-height: 280px; border: 1px solid var(--line); padding: 8px; font-size: 13px; }

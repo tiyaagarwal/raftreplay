@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>raftsim: live Raft demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>raftsim live demo</h1>
+    <p>A five-node Raft cluster running in your browser on a simulated network: the same code the fuzzer tests. <a href="https://github.com/tiyaagarwal/raftsim">Source on GitHub</a></p>
+    <div class="controls">
+      <button id="write">Write x</button>
+      <button id="read">Read x</button>
+      <button id="isolate">Partition the leader</button>
+      <button id="heal">Heal network</button>
+      <button id="pause">Pause</button>
+      <button id="reset">Reset</button>
+    </div>
+    <div class="controls">
+      <label>Seed <input id="seed" type="number" value="7" min="1"></label>
+      <label>Speed <input id="speed" type="range" min="1" max="40" value="5"></label>
+      <label><input id="unsafe" type="checkbox"> Unsafe reads (skip the heartbeat check, restarts the cluster)</label>
+    </div>
+    <p id="status" role="status"></p>
+    <svg id="ring" viewBox="0 0 500 480" aria-label="cluster nodes. Click a node to crash or restart it"></svg>
+    <h2>Try this</h2>
+    <ol>
+      <li>Click the leader to crash it and watch a new one get elected. Click it again to bring it back.</li>
+      <li>Write x, partition the leader, wait for the other three to elect their own, then write and read. The cut-off leader cannot commit or answer.</li>
+      <li>Tick “Unsafe reads” and repeat: the cut-off leader now answers with a stale value.</li>
+    </ol>
+    <h2>Events (newest first)</h2>
+    <pre id="events"></pre>
+  </main>
+  <script type="module" src="demo/app.js"></script>
+</body>
+</html>
