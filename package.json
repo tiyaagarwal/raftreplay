@@ -1,5 +1,5 @@
 {
-  "name": "raftsim",
+  "name": "raftreplay",
   "version": "0.1.0",
   "description": "Raft consensus in TypeScript, verified by a deterministic fault-injection simulator",
   "type": "module",

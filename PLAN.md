@@ -1,4 +1,4 @@
-# raftsim plan (week of 2026-11-30)
+# raftreplay plan (week of 2026-11-30)
 
 Raft consensus in TypeScript, verified by a deterministic fault-injection
 simulator. Goal for Sunday 2026-12-06: a Raft implementation with the
